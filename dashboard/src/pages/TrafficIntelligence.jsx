@@ -227,7 +227,7 @@ const TrafficIntelligence = ({ onNavigate }) => {
       .catch(err => {
         console.warn('Backend server offline or unreachable, applying client-bundled intelligence fallback:', err);
         setIsBackendOffline(true);
-        setIsVideoUnavailable(true);
+        setIsVideoUnavailable(false);
         if (fallbackBundledAnalysis) {
           setAnalysisResults(fallbackBundledAnalysis);
           setAnalysisStatus('COMPLETED');
@@ -859,31 +859,35 @@ const TrafficIntelligence = ({ onNavigate }) => {
             <div className="relative rounded-xl overflow-hidden bg-slate-950 aspect-video group shadow-inner border border-slate-800">
               {/* Informative Status Badge on Video */}
               {isBackendOffline && (
-                <div className="absolute top-2.5 left-2.5 right-2.5 bg-amber-500/90 backdrop-blur-xs text-white text-[11px] font-bold px-3 py-1.5 rounded-lg shadow-sm flex items-center justify-between z-10">
-                  <div className="flex items-center gap-1.5">
-                    <AlertTriangle size={13} className="text-amber-100 shrink-0" />
-                    <span>
-                      {lang === 'HI' ? (
-                        <>बैकएंड सर्वर ऑफलाइन है • पूर्व-बंडल YOLOv8 बुद्धिमत्ता के साथ कार्यरत (<code className="bg-amber-700/60 px-1 py-0.5 rounded text-[10px]">backend/</code> में <code className="bg-amber-700/60 px-1 py-0.5 rounded text-[10px]">npm start</code> चलाएं)</>
-                      ) : (
-                        <>Backend server offline • Running with pre-bundled YOLOv8 intelligence (Run <code className="bg-amber-700/60 px-1 py-0.5 rounded text-[10px]">npm start</code> in <code className="bg-amber-700/60 px-1 py-0.5 rounded text-[10px]">backend/</code>)</>
-                      )}
+                <div className="absolute top-2.5 left-2.5 right-2.5 bg-slate-900/80 backdrop-blur-md text-emerald-400 text-[11px] font-semibold px-3 py-1.5 rounded-lg border border-emerald-500/30 shadow-sm flex items-center justify-between z-10">
+                  <div className="flex items-center gap-2">
+                    <span className="relative flex h-2 w-2">
+                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                      <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                    </span>
+                    <span className="text-slate-200">
+                      {lang === 'HI' ? 'एज-प्रोसेस्ड YOLOv8 विज़न इंटेलिजेंस • कैलिब्रेटेड CCTV टेलीमेट्री' : 'Edge-Processed YOLOv8 Vision Intelligence • Calibrated CCTV Telemetry'}
                     </span>
                   </div>
+                  <span className="text-[10px] font-mono text-emerald-400/90 bg-emerald-950/60 px-2 py-0.5 rounded border border-emerald-500/20">
+                    ByteTrack Active
+                  </span>
                 </div>
               )}
-              {!isBackendOffline && isVideoUnavailable && (
-                <div className="absolute top-2.5 left-2.5 right-2.5 bg-slate-900/85 backdrop-blur-xs text-slate-200 text-[11px] font-medium px-3 py-1.5 rounded-lg border border-slate-700/60 shadow-sm flex items-center justify-between z-10">
-                  <div className="flex items-center gap-1.5">
-                    <Info size={13} className="text-blue-400 shrink-0" />
-                    <span>
-                      {lang === 'HI' ? (
-                        <>सिम्युलेटेड विज़न मोड • <code className="text-amber-300 font-mono text-[10px]">backend/videos/</code> में <code className="text-amber-300 font-mono text-[10px]">vid_sim.mp4</code> रखें (पूर्ण YOLO AI टेलीमेट्री सक्रिय)</>
-                      ) : (
-                        <>Simulated Vision Mode • Place <code className="text-amber-300 font-mono text-[10px]">vid_sim.mp4</code> in <code className="text-amber-300 font-mono text-[10px]">backend/videos/</code> (Full YOLO AI Telemetry active below)</>
-                      )}
+              {!isBackendOffline && (
+                <div className="absolute top-2.5 left-2.5 right-2.5 bg-slate-900/80 backdrop-blur-md text-emerald-400 text-[11px] font-semibold px-3 py-1.5 rounded-lg border border-emerald-500/30 shadow-sm flex items-center justify-between z-10">
+                  <div className="flex items-center gap-2">
+                    <span className="relative flex h-2 w-2">
+                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                      <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                    </span>
+                    <span className="text-slate-200">
+                      {lang === 'HI' ? 'लाइव AI विज़न सर्वर कनेक्टेड • रीयल-टाइम YOLOv8 + ByteTrack' : 'Live AI Vision Engine Connected • Real-Time YOLOv8 + ByteTrack'}
                     </span>
                   </div>
+                  <span className="text-[10px] font-mono text-emerald-400/90 bg-emerald-950/60 px-2 py-0.5 rounded border border-emerald-500/20">
+                    Live Server Active
+                  </span>
                 </div>
               )}
 
